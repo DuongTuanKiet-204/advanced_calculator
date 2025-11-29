@@ -14,9 +14,7 @@ class StorageService {
   static const _keyHaptic = "haptic";
   static const _keyHistorySize = "history_size";
 
-  // --------------------------
-  // HISTORY
-  // --------------------------
+
   Future<void> saveHistory(List<CalculationHistory> data) async {
     final prefs = await SharedPreferences.getInstance();
     List<Map<String, dynamic>> jsonList =
@@ -32,9 +30,7 @@ class StorageService {
     return jsonList.map((e) => CalculationHistory.fromJson(e)).toList();
   }
 
-  // --------------------------
-  // THEME MODE
-  // --------------------------
+
   Future<void> saveThemeMode(String mode) async {
     final prefs = await SharedPreferences.getInstance();
     prefs.setString(_keyTheme, mode);
@@ -45,9 +41,7 @@ class StorageService {
     return prefs.getString(_keyTheme) ?? "system";
   }
 
-  // --------------------------
-  // CALCULATOR MODE (basic / scientific / programmer)
-  // --------------------------
+
   Future<void> saveCalculatorMode(String mode) async {
     final prefs = await SharedPreferences.getInstance();
     prefs.setString(_keyCalcMode, mode);
@@ -58,9 +52,7 @@ class StorageService {
     return prefs.getString(_keyCalcMode) ?? "basic";
   }
 
-  // --------------------------
-  // MEMORY
-  // --------------------------
+
   Future<void> saveMemory(double value, bool has) async {
     final prefs = await SharedPreferences.getInstance();
     prefs.setDouble(_keyMemoryValue, value);
@@ -75,9 +67,7 @@ class StorageService {
     };
   }
 
-  // --------------------------
-  // ANGLE MODE (DEG/RAD)
-  // --------------------------
+
   Future<void> saveAngleMode(bool isDeg) async {
     final prefs = await SharedPreferences.getInstance();
     prefs.setBool(_keyAngleMode, isDeg);
@@ -88,9 +78,7 @@ class StorageService {
     return prefs.getBool(_keyAngleMode) ?? true;
   }
 
-  // --------------------------
-  // SETTINGS (PRECISION, SOUND, HAPTIC)
-  // --------------------------
+
   Future<void> savePrecision(int p) async {
     final prefs = await SharedPreferences.getInstance();
     prefs.setInt(_keyPrecision, p);

@@ -21,7 +21,7 @@ class ThemeProvider extends ChangeNotifier {
         _themeMode = ThemeMode.system;
     }
 
-    notifyListeners();       // quan trọng!
+    notifyListeners();     
   }
 
   Future<void> setTheme(ThemeMode mode) async {
@@ -30,7 +30,7 @@ class ThemeProvider extends ChangeNotifier {
     final prefs = await SharedPreferences.getInstance();
     prefs.setString("theme_mode", mode.toString().split('.').last);
 
-    notifyListeners();       // quan trọng!
+    notifyListeners();      
   }
 
   ThemeData get lightTheme => ThemeData(

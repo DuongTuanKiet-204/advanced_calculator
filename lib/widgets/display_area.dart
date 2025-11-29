@@ -54,9 +54,9 @@ class _DisplayAreaState extends State<DisplayArea>
   @override
   Widget build(BuildContext context) {
     
-    // ⭐ Tính chiều cao tự động tránh OVERFLOW
+ 
     double displayHeight = MediaQuery.of(context).size.height * 0.28;
-    displayHeight = displayHeight.clamp(240, 340);      // min–max FIX TRIỆT ĐỂ
+    displayHeight = displayHeight.clamp(240, 340);  
 
     return GestureDetector(
 
@@ -115,7 +115,7 @@ class _DisplayAreaState extends State<DisplayArea>
 
                     const SizedBox(height: 6),
 
-                    // --- Previous Result ---
+
                     AnimatedOpacity(
                       opacity: widget.result.isNotEmpty ? 1 : 0,
                       duration: const Duration(milliseconds: 200),
@@ -130,7 +130,7 @@ class _DisplayAreaState extends State<DisplayArea>
 
                     const SizedBox(height: 6),
 
-                    // --- Expression ---
+
                     Expanded(
                       child: Align(
                         alignment: Alignment.bottomRight,
@@ -147,7 +147,7 @@ class _DisplayAreaState extends State<DisplayArea>
                       ),
                     ),
 
-                    // --- ERROR TEXT ---
+                    
                     AnimatedOpacity(
                       opacity: widget.error.isNotEmpty ? 1 : 0,
                       duration: const Duration(milliseconds: 200),
@@ -165,7 +165,7 @@ class _DisplayAreaState extends State<DisplayArea>
               ),
             ),
 
-            // ================= HISTORY PANEL =================
+          
             Positioned(
               bottom: 0,
               left: 0,

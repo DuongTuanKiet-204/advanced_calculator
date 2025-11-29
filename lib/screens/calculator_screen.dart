@@ -34,7 +34,7 @@ class CalculatorScreen extends StatelessWidget {
         child: Column(
           children: [
 
-            // MODE SELECTOR
+
             Padding(
               padding: const EdgeInsets.only(top: 8, bottom: 4),
               child: ModeSelector(
@@ -43,7 +43,7 @@ class CalculatorScreen extends StatelessWidget {
               ),
             ),
 
-            // DISPLAY FIXED HEIGHT — NO OVERFLOW EVER
+
             SizedBox(
               height: 190,
               child: DisplayArea(
@@ -57,7 +57,7 @@ class CalculatorScreen extends StatelessWidget {
               ),
             ),
 
-            // BUTTON GRID, FULLY SCROLLABLE
+
             Expanded(
               child: SingleChildScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),

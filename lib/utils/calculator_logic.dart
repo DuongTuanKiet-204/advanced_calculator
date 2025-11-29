@@ -44,25 +44,24 @@ class CalculatorLogic {
   }
 
   CalculatorOutput calculateExpression(
-  String exp,
-  bool isDeg, {
-  int precision = 4,
-}) {
-  try {
-    if (exp.trim().isEmpty) return CalculatorOutput('', '');
+    String exp,
+    bool isDeg, {
+    int precision = 4,
+  }) {
+    try {
+      if (exp.trim().isEmpty) return CalculatorOutput('', '');
 
-    String s = _preprocess(exp);
-    List<String> tokens = _tokenize(s);
-    List<String> rpn = _toRPN(tokens);
-    double result = _evalRPN(rpn, isDeg);
-    String formatted = result.toStringAsFixed(precision);
+      String s = _preprocess(exp);
+      List<String> tokens = _tokenize(s);
+      List<String> rpn = _toRPN(tokens);
+      double result = _evalRPN(rpn, isDeg);
+      String formatted = result.toStringAsFixed(precision);
 
-    return CalculatorOutput(_strip(formatted), '');
-  } catch (_) {
-    return CalculatorOutput('', 'Error');
+      return CalculatorOutput(_strip(formatted), '');
+    } catch (_) {
+      return CalculatorOutput('', 'Error');
+    }
   }
-}
-
 
   String _preprocess(String s) {
     s = s.replaceAll('×', '*').replaceAll('÷', '/');
@@ -158,21 +157,34 @@ class CalculatorLogic {
         st.add(a * b);
       } else if (t == '/') {
         double b = st.removeLast(), a = st.removeLast();
+        if (b == 0) throw Exception("Divide by zero");
         st.add(a / b);
       } else if (t == '^') {
         double b = st.removeLast(), a = st.removeLast();
         st.add(pow(a, b).toDouble());
       } else if (t == '!') {
         double a = st.removeLast();
+        if (a < 0) throw Exception("Invalid factorial");
         st.add(_fact(a.toInt()).toDouble());
       } else if (_isFunc(t)) {
         double a = st.removeLast();
+
         if (t == 'sin') st.add(isDeg ? sin(a * pi / 180) : sin(a));
         if (t == 'cos') st.add(isDeg ? cos(a * pi / 180) : cos(a));
-        if (t == 'tan') st.add(isDeg ? tan(a * pi / 180) : tan(a));
+        if (t == 'tan') {
+          double radians = isDeg ? (a * pi / 180) : a;
+          if ((radians % (pi / 2)).abs() < 0.0000001 && (radians / (pi / 2)).round().isOdd) {
+            throw Exception("Undefined tan()");
+          }
+          st.add(tan(radians));
+        }
         if (t == 'ln') st.add(log(a));
         if (t == 'log') st.add(log(a) / ln10);
-        if (t == 'sqrt') st.add(sqrt(a));
+
+        if (t == 'sqrt') {
+          if (a < 0) throw Exception("Invalid sqrt");
+          st.add(sqrt(a));
+        }
       }
     }
 
@@ -215,6 +227,7 @@ class CalculatorLogic {
     if (newBase == 'BIN') return dec.toRadixString(2).toUpperCase();
     if (newBase == 'OCT') return dec.toRadixString(8).toUpperCase();
     if (newBase == 'HEX') return dec.toRadixString(16).toUpperCase();
+
     return dec.toString();
   }
 
@@ -226,6 +239,7 @@ class CalculatorLogic {
       if (base == 'BIN') return CalculatorOutput(dec.toRadixString(2), '');
       if (base == 'OCT') return CalculatorOutput(dec.toRadixString(8), '');
       if (base == 'HEX') return CalculatorOutput(dec.toRadixString(16).toUpperCase(), '');
+
       return CalculatorOutput(dec.toString(), '');
     } catch (_) {
       return CalculatorOutput('', 'Error');

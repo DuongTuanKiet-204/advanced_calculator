@@ -18,13 +18,13 @@ class CalculatorProvider extends ChangeNotifier {
     _loadData();
   }
 
-  // When SettingsProvider changes → update precision, haptic, sound...
+
   void updateSettings(SettingsProvider newSettings) {
     settings = newSettings;
     notifyListeners();
   }
 
-  // ===================== STATE =====================
+
   String expression = "";
   String previousResult = "";
   String errorMessage = "";
@@ -38,7 +38,7 @@ class CalculatorProvider extends ChangeNotifier {
 
   final CalculatorLogic logic = CalculatorLogic();
 
-  // ===================== INIT =====================
+
   Future<void> _loadData() async {
     mode = await storage.loadCalculatorMode();
     isDegMode = await storage.loadAngleMode();
@@ -50,7 +50,7 @@ class CalculatorProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // ===================== INPUT HANDLING =====================
+
 
   void handleTap(String value) {
     if (mode == "programmer") {
@@ -84,7 +84,7 @@ class CalculatorProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // ===================== CALCULATION =====================
+
 
   void calculate() {
     int open = "(".allMatches(expression).length;
@@ -97,7 +97,7 @@ class CalculatorProvider extends ChangeNotifier {
     final out = logic.calculateExpression(
       expression,
       isDegMode,
-      precision: settings.precision,   // ← Step 6: Decimal precision
+      precision: settings.precision,  
     );
 
     if (out.error.isNotEmpty) {
@@ -114,7 +114,7 @@ class CalculatorProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // ===================== PROGRAMMER MODE =====================
+
 
   void _handleProgrammerInput(String v) {
     if (["BIN", "OCT", "DEC", "HEX"].contains(v)) {
@@ -174,7 +174,7 @@ class CalculatorProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // ===================== MAPPING =====================
+
   String _mapButton(String v) {
     if (v == "sin") return "sin(";
     if (v == "cos") return "cos(";
@@ -187,7 +187,7 @@ class CalculatorProvider extends ChangeNotifier {
     return v;
   }
 
-  // ===================== MODE =====================
+
   void changeMode(String newMode) {
     mode = newMode;
 
@@ -205,7 +205,7 @@ class CalculatorProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // ===================== HISTORY / MEMORY =====================
+
 
   void restoreExpression(String exp) {
     expression = exp;

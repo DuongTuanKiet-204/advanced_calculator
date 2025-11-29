@@ -2,8 +2,8 @@ class CalculatorSettings {
   final bool isDegMode;
   final bool hasMemory;
   final double memoryValue;
-  final String themeMode; // "light" | "dark" | "system"
-  final String calcMode;  // "basic" | "scientific" | "programmer"
+  final String themeMode; 
+  final String calcMode; 
 
   CalculatorSettings({
     required this.isDegMode,
